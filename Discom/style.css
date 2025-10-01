@@ -1,0 +1,451 @@
+/* ============================================
+   DisCom Web Application - Custom Styles
+   ============================================ */
+
+/* === ANIMATIONS === */
+
+/* Bouncing dots animation for loader */
+@keyframes bounce-dots {
+    0%, 100% { 
+        transform: translateY(0); 
+    }
+    50% { 
+        transform: translateY(-10px); 
+    }
+}
+
+.bounce-dot-1 { 
+    animation: bounce-dots 1s infinite; 
+    animation-delay: 0ms; 
+}
+
+.bounce-dot-2 { 
+    animation: bounce-dots 1s infinite; 
+    animation-delay: 150ms; 
+}
+
+.bounce-dot-3 { 
+    animation: bounce-dots 1s infinite; 
+    animation-delay: 300ms; 
+}
+
+/* Pulse animation for lightning bolt */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.pulse-animation {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
+/* === LOADER TRANSITIONS === */
+
+.loader-container {
+    transition: opacity 0.5s ease-out;
+}
+
+.loader-container.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* === MAIN CONTENT TRANSITIONS === */
+
+.main-content {
+    opacity: 0;
+    transition: opacity 0.5s ease-in;
+}
+
+.main-content.fade-in {
+    opacity: 1;
+}
+
+
+/* === CARD HOVER EFFECTS === */
+
+/* Smooth transform for action cards */
+.action-card {
+    transition: all 0.3s ease;
+}
+
+.action-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Gradient overlay on hover */
+.gradient-overlay {
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+.action-card:hover .gradient-overlay {
+    opacity: 0.1;
+}
+
+/* Icon scale animation on hover */
+.card-icon {
+    transition: transform 0.3s ease;
+}
+
+.action-card:hover .card-icon {
+    transform: scale(1.1);
+}
+
+/* Title color change on hover */
+.card-title {
+    transition: color 0.3s ease;
+}
+
+.action-card:hover .card-title {
+    color: #2563eb; /* blue-600 */
+}
+
+/* Arrow indicator animation */
+.arrow-indicator {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.action-card:hover .arrow-indicator {
+    opacity: 1;
+}
+
+.arrow-icon {
+    transition: transform 0.3s ease;
+}
+
+.action-card:hover .arrow-icon {
+    transform: translateX(8px);
+}
+
+
+/* === RESPONSIVE UTILITIES === */
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9; /* gray-100 */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8; /* gray-400 */
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b; /* gray-500 */
+}
+
+
+/* === ACCESSIBILITY === */
+
+/* Focus styles for keyboard navigation */
+*:focus {
+    outline: 2px solid #3b82f6; /* blue-500 */
+    outline-offset: 2px;
+}
+
+/* Skip to main content link (for accessibility) */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: #3b82f6;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+
+/* === PRINT STYLES === */
+
+@media print {
+    .loader-container,
+    header,
+    footer {
+        display: none;
+    }
+    
+    .action-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+
+/* === RESPONSIVE BREAKPOINTS === */
+
+/* Mobile devices (portrait) */
+@media (max-width: 640px) {
+    .welcome-title {
+        font-size: 2rem; /* Adjust large headings on mobile */
+    }
+    
+    .action-card {
+        padding: 1.5rem;
+    }
+}
+
+/* Tablets (portrait and landscape) */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .welcome-title {
+        font-size: 2.5rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1025px) {
+    .welcome-title {
+        font-size: 3.75rem;
+    }
+}
+
+
+/* === UTILITY CLASSES === */
+
+/* Glass morphism effect (optional enhancement) */
+.glass-effect {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Gradient text (optional enhancement) */
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Smooth shadow transition */
+.shadow-transition {
+    transition: box-shadow 0.3s ease;
+}
+
+
+/* === DARK MODE SUPPORT (Optional) === */
+
+@media (prefers-color-scheme: dark) {
+    /* Uncomment below to enable dark mode
+    body {
+        background: #1f2937;
+        color: #f9fafb;
+    }
+    
+    .action-card {
+        background: #374151;
+    }
+    
+    .card-title {
+        color: #f9fafb;
+    }
+    
+    .card-description {
+        color: #d1d5db;
+    }
+    */
+}
+
+
+/* === LOADING SPINNER (Additional utility) === */
+
+.spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* === CUSTOM BADGE/NOTIFICATION STYLES === */
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ef4444; /* red-500 */
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+
+/* === BUTTON STYLES (For future use) === */
+
+.btn-primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+    background: white;
+    color: #3b82f6;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid #3b82f6;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #eff6ff; /* blue-50 */
+}
+
+
+/* === FORM ELEMENTS (For future forms) === */
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e5e7eb; /* gray-200 */
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    border-color: #3b82f6; /* blue-500 */
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-label {
+    display: block;
+    font-weight: 600;
+    color: #374151; /* gray-700 */
+    margin-bottom: 0.5rem;
+}
+
+
+/* === TOAST NOTIFICATION (For future use) === */
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.toast-success {
+    border-left: 4px solid #10b981; /* green-500 */
+}
+
+.toast-error {
+    border-left: 4px solid #ef4444; /* red-500 */
+}
+
+.toast-info {
+    border-left: 4px solid #3b82f6; /* blue-500 */
+}
+/* Enhance container responsiveness */
+.container {
+  max-width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+/* Card clickable area full width on mobile */
+.action-card {
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Typography adjustments for responsiveness */
+@media (max-width: 640px) {
+  .text-4xl {
+    font-size: 2rem; /* scales down large headings on mobiles */
+  }
+  .text-3xl {
+    font-size: 1.75rem;
+  }
+}
+
+/* Ensure buttons and inputs have minimum sizes */
+.btn-primary, .btn-secondary, .form-input {
+  min-height: 44px;
+  font-size: 1rem;
+}
